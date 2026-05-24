@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joanna's House of Beauty — Hingham, MA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:   #f7f3ee;
+      --warm:    #ede6db;
+      --blush:   #d4a08a;
+      --rose:    #b5624a;
+      --deep:    #2e1e17;
+      --mid:     #6b4236;
+      --light:   #f9f6f2;
+      --border:  #e2d8ce;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'Jost', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    /* ─── PLACEHOLDER IMAGE ─────────────────────────────────────────── */
+    .img-placeholder {
+      background: var(--warm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--blush);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px dashed var(--blush);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 12px,
+        rgba(212,160,138,0.08) 12px,
+        rgba(212,160,138,0.08) 13px
+      );
+    }
+    .img-placeholder svg {
+      width: 36px; height: 36px;
+      opacity: 0.5;
+      position: relative;
+      z-index: 1;
+    }
+    .img-placeholder span {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* ─── MARQUEE ───────────────────────────────────────────────────── */
+    .marquee-track {
+      background: var(--rose);
+      color: #fff;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-inner span {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0 2.5rem;
+    }
+    .marquee-inner span::before { content: '✦'; margin-right: 2.5rem; opacity: 0.7; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── NAV ───────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(247, 243, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--deep);
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex; gap: 2.25rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--rose);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--mid); }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    .hero {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto;
+    }
+    .hero-text {
+      grid-column: 1; grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3.5rem 3.5rem 5rem;
+      background: var(--cream);
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5vw, 4.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 1.75rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--rose);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--mid); }
+    .btn-outline {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--blush);
+      color: var(--mid);
+      padding: 13px 28px;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .hero-img-main {
+      grid-column: 2; grid-row: 1;
+    }
+    .hero-img-main .img-placeholder { height: 100%; min-height: 520px; }
+    .hero-stats {
+      grid-column: 1 / -1; grid-row: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat {
+      padding: 2rem 3rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--rose);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .hero-stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ─── MARQUEE 2 ─────────────────────────────────────────────────── */
+    .marquee2 { margin: 0; }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+    .about-images {
+      position: relative;
+      background: var(--warm);
+      overflow: hidden;
+    }
+    .about-img-main .img-placeholder { height: 560px; }
+    .about-img-accent {
+      position: absolute;
+      bottom: 2rem; right: -1.5rem;
+      width: 220px;
+      box-shadow: 0 8px 32px rgba(46,30,23,0.15);
+      border: 6px solid var(--cream);
+    }
+    .about-img-accent .img-placeholder { height: 220px; }
+    .about-text {
+      padding: 5rem 5rem 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--cream);
+    }
+    .section-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1.25rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+    .about-body {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+    }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .pillar-icon { font-size: 1.4rem; }
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--deep);
+    }
+    .pillar-desc {
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────────────────── */
+    #services {
+      padding: 6rem 5rem;
+      background: var(--light);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .tab-row {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      overflow: hidden;
+    }
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      background: none;
+      border: none;
+      color: var(--mid);
+      cursor: pointer;
+      border-right: 1.5px solid var(--border);
+      transition: all 0.2s;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .service-card {
+      background: var(--cream);
+      padding: 2rem 1.75rem;
+    }
+    .service-card h4 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: var(--mid);
+      font-weight: 300;
+    }
+    .services-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--mid);
+      padding: 1rem 2rem;
+      background: var(--warm);
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .services-note-wrap { text-align: center; }
+
+    /* Tab panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── GALLERY ───────────────────────────────────────────────────── */
+    #gallery {
+      padding: 6rem 5rem;
+      background: var(--cream);
+    }
+    .gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .gallery-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border-bottom: 1px solid var(--rose);
+      padding-bottom: 2px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto auto;
+      gap: 6px;
+    }
+    .gallery-item-1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+    .gallery-item-2 { grid-column: 6 / 9; grid-row: 1; }
+    .gallery-item-3 { grid-column: 9 / 13; grid-row: 1; }
+    .gallery-item-4 { grid-column: 6 / 10; grid-row: 2; }
+    .gallery-item-5 { grid-column: 10 / 13; grid-row: 2; }
+    .gallery-item-1 .img-placeholder { height: 500px; }
+    .gallery-item-2 .img-placeholder,
+    .gallery-item-3 .img-placeholder,
+    .gallery-item-4 .img-placeholder,
+    .gallery-item-5 .img-placeholder { height: 245px; }
+
+
+    /* ─── REVIEWS ───────────────────────────────────────────────────── */
+    #reviews {
+      padding: 6rem 5rem;
+      background: var(--deep);
+    }
+    #reviews .section-eyebrow { color: var(--blush); }
+    #reviews .section-title { color: var(--cream); }
+    #reviews .section-title em { color: var(--blush); }
+    .reviews-header { margin-bottom: 3.5rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(255,255,255,0.07);
+    }
+    .review-card {
+      background: rgba(255,255,255,0.04);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .review-stars {
+      color: var(--blush);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(247,243,238,0.9);
+      flex: 1;
+    }
+    .review-author {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush);
+    }
+    .review-source {
+      font-size: 0.7rem;
+      color: rgba(247,243,238,0.4);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── FIND US ───────────────────────────────────────────────────── */
+    #location {
+      padding: 6rem 5rem;
+      background: var(--warm);
+    }
+    .location-header { margin-bottom: 3.5rem; }
+    .location-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .location-map {
+      border: 0;
+      width: 100%;
+      height: 380px;
+      filter: sepia(10%) contrast(0.95);
+      border-radius: 3px;
+    }
+    .location-details { display: flex; flex-direction: column; gap: 2rem; }
+    .location-info h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.4rem;
+    }
+    .location-info address {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .hours-table td { padding: 5px 0; color: var(--mid); }
+    .hours-table td:last-child { text-align: right; font-weight: 500; color: var(--deep); }
+    .hours-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+    .location-btns {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .btn-sm {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-sm-primary { background: var(--rose); color: #fff; }
+    .btn-sm-primary:hover { background: var(--mid); }
+    .btn-sm-outline { border: 1.5px solid var(--blush); color: var(--mid); }
+    .btn-sm-outline:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--mid);
+      background: var(--cream);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--deep);
+      color: rgba(247,243,238,0.55);
+      padding: 4rem 5rem 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      max-width: 280px;
+    }
+    .footer-col h5 {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a {
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.75rem;
+    }
+    .footer-socials { display: flex; gap: 1.25rem; }
+    .footer-socials a { transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--blush); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 4rem 2rem 2rem; }
+      .hero-img-main { display: none; }
+      .hero-stats { grid-template-columns: repeat(3,1fr); }
+      #about { grid-template-columns: 1fr; }
+      .about-img-main .img-placeholder { height: 320px; }
+      .about-text { padding: 3rem 2rem; }
+      #services { padding: 4rem 1.5rem; }
+      .tab-row { flex-wrap: wrap; }
+      #gallery { padding: 4rem 1.5rem; }
+      .gallery-grid { display: flex; flex-direction: column; }
+      .gallery-item-1 .img-placeholder,
+      .gallery-item-2 .img-placeholder,
+      .gallery-item-3 .img-placeholder,
+      .gallery-item-4 .img-placeholder,
+      .gallery-item-5 .img-placeholder { height: 220px; }
+      #reviews { padding: 4rem 1.5rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      #location { padding: 4rem 1.5rem; }
+      .location-inner { grid-template-columns: 1fr; }
+      footer { padding: 3rem 1.5rem 1.5rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Joanna's House of Beauty</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:7817490424">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Hingham, MA · Est. Over 50 Years</p>
+    <h1 class="hero-title">Your hair,<br><em>beautifully</em><br>crafted.</h1>
+    <p class="hero-sub">A family-owned salon on Main Street in Hingham. Cuts, color, foiling, perms, and everything in between — by stylists who truly care about your hair.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="tel:7817490424">Book an Appointment</a>
+      <a class="btn-outline" href="#services">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-img-main">
+    <div class="img-placeholder" style="height:100%; min-height:600px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Hero image<br>images/hero-main.jpg</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">50+</span>
+      <span class="hero-stat-label">Years in Hingham</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4.5★</span>
+      <span class="hero-stat-label">Average Rating</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">Family</span>
+      <span class="hero-stat-label">Owned &amp; Operated</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-track marquee2">
+  <div class="marquee-inner">
+    <!-- doubled for seamless loop -->
+    <span>Haircuts</span><span>Color &amp; Highlights</span><span>Foiling</span><span>Perms</span>
+    <span>Blowouts</span><span>Kids Cuts</span><span>Asian Hair Specialists</span><span>Straight Perms</span>
+    <span>Family Salon</span><span>Walk-ins Welcome</span><span>286 Main St Hingham</span>
+    <span>Haircuts</span><span>Color &amp; Highlights</span><span>Foiling</span><span>Perms</span>
+    <span>Blowouts</span><span>Kids Cuts</span><span>Asian Hair Specialists</span><span>Straight Perms</span>
+    <span>Family Salon</span><span>Walk-ins Welcome</span><span>286 Main St Hingham</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-images">
+    <div class="about-img-main">
+      <div class="img-placeholder" style="height:100%; min-height:560px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Salon interior or team photo<br>images/about-main.jpg</span>
+      </div>
+    </div>
+    <div class="about-img-accent">
+      <div class="img-placeholder" style="height:220px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Accent photo<br>images/about-accent.jpg</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">A Hingham institution,<br><em>built on community.</em></h2>
+    <p class="about-body">
+      Joanna's House of Beauty has been a beloved part of Hingham's Main Street for over 50 years. Family-owned and operated, it's the kind of neighborhood salon where the stylists know your name, remember how you like your hair, and genuinely love what they do.
+    </p>
+    <p class="about-body">
+      The team specializes in cuts and colors for all hair types — including Asian hair, curly hair, and fine or thinning hair. From precision cuts and classic perms to foiling and modern coloring techniques, the stylists stay current so your hair always looks its best.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <span class="pillar-icon">✂️</span>
+        <span class="pillar-title">Expert Stylists</span>
+        <p class="pillar-desc">Experienced team up to date with the latest techniques and styles.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🌿</span>
+        <span class="pillar-title">All Hair Types</span>
+        <p class="pillar-desc">Specialists in Asian hair, curly hair, straight perms, and more.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">👨‍👩‍👧</span>
+        <span class="pillar-title">Family Friendly</span>
+        <p class="pillar-desc">Great for kids — a welcoming, warm environment for the whole family.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🏘️</span>
+        <span class="pillar-title">Locally Loved</span>
+        <p class="pillar-desc">50+ years on Main Street — a true Hingham fixture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Our <em>services</em></h2>
+  </div>
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('cuts')">Cuts &amp; Styling</button>
+    <button class="tab-btn" onclick="showTab('color')">Color &amp; Chemical</button>
+    <button class="tab-btn" onclick="showTab('specialty')">Specialty</button>
+  </div>
+
+  <div id="tab-cuts" class="tab-panel active">
+    <div class="services-grid">
+      <div class="service-card">
+        <h4>Women's Haircut</h4>
+        <p>Precision cut tailored to your face shape and lifestyle, finished with a professional blowout.</p>
+      </div>
+      <div class="service-card">
+        <h4>Men's Haircut</h4>
+        <p>Classic or modern cuts for men. Clean, sharp, and styled exactly how you want it.</p>
+      </div>
+      <div class="service-card">
+        <h4>Children's Haircut</h4>
+        <p>A welcoming experience for kids. Patient, friendly stylists who make it easy and fun.</p>
+      </div>
+      <div class="service-card">
+        <h4>Blowout &amp; Style</h4>
+        <p>Professional blowout for a smooth, polished finish. Perfect before a special occasion.</p>
+      </div>
+      <div class="service-card">
+        <h4>Bang Trim</h4>
+        <p>Quick, precise bang trim to keep your style looking fresh between appointments.</p>
+      </div>
+      <div class="service-card">
+        <h4>Trim &amp; Shape</h4>
+        <p>Maintain your length and shape without the full cut. Keeps split ends at bay.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-color" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <h4>Full Color</h4>
+        <p>All-over color using professional formulas matched perfectly to your desired shade.</p>
+      </div>
+      <div class="service-card">
+        <h4>Root Touch-Up</h4>
+        <p>Refresh your color at the roots for a seamless, natural-looking result every time.</p>
+      </div>
+      <div class="service-card">
+        <h4>Foiling &amp; Highlights</h4>
+        <p>Partial or full foiling for dimension, depth, and that sun-kissed look you love.</p>
+      </div>
+      <div class="service-card">
+        <h4>Balayage</h4>
+        <p>Hand-painted color for a soft, blended, natural-looking gradient effect.</p>
+      </div>
+      <div class="service-card">
+        <h4>Toning &amp; Gloss</h4>
+        <p>Enhance vibrancy, neutralize brassiness, or add shine with a professional toner.</p>
+      </div>
+      <div class="service-card">
+        <h4>Color Correction</h4>
+        <p>Specialized service to fix and restore color that isn't quite right. Call to consult.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-specialty" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <h4>Perm</h4>
+        <p>Classic or modern wave perms for lasting curl and body. Great for fine or straight hair.</p>
+      </div>
+      <div class="service-card">
+        <h4>Straight Perm</h4>
+        <p>Smooth, frizz-free straightening that lasts. A specialty of the salon.</p>
+      </div>
+      <div class="service-card">
+        <h4>Asian Hair Specialists</h4>
+        <p>Experienced with the unique properties of Asian hair — including texture, density, and growth patterns.</p>
+      </div>
+      <div class="service-card">
+        <h4>Curly Hair Expertise</h4>
+        <p>Cut and style curly hair with techniques that enhance your natural curl pattern.</p>
+      </div>
+      <div class="service-card">
+        <h4>Fine &amp; Thinning Hair</h4>
+        <p>Cuts and styles designed to add volume and work beautifully with fine or thinning hair.</p>
+      </div>
+      <div class="service-card">
+        <h4>Special Occasion Styling</h4>
+        <p>Updos, special event styles, and anything you need to look your absolute best.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-note-wrap">
+    <p class="services-note">💳 <strong>All major credit cards accepted</strong> — Visa, Mastercard, Amex &amp; more. Walk-ins welcome; call ahead for appointments.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div>
+      <p class="section-eyebrow">Gallery</p>
+      <h2 class="section-title">From <em>the salon</em></h2>
+    </div>
+    <a class="gallery-link" href="https://www.instagram.com/joannashouseofbeauty/" target="_blank">@joannashouseofbeauty ↗</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item-1">
+      <div class="img-placeholder" style="height:500px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Featured photo<br>images/gallery-1.jpg</span>
+      </div>
+    </div>
+    <div class="gallery-item-2">
+      <div class="img-placeholder" style="height:245px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Photo<br>images/gallery-2.jpg</span>
+      </div>
+    </div>
+    <div class="gallery-item-3">
+      <div class="img-placeholder" style="height:245px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Photo<br>images/gallery-3.jpg</span>
+      </div>
+    </div>
+    <div class="gallery-item-4">
+      <div class="img-placeholder" style="height:245px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Photo<br>images/gallery-4.jpg</span>
+      </div>
+    </div>
+    <div class="gallery-item-5">
+      <div class="img-placeholder" style="height:245px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Photo<br>images/gallery-5.jpg</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow">What People Say</p>
+    <h2 class="section-title">Hingham's <em>favorite salon.</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Highly recommend Susan — she did an amazing job. Cut off all my dead ends and colored my roots to match perfectly. Honestly the best my hair has looked in years. She is very sweet and knows what she is talking about. Price is great too."</p>
+      <div>
+        <div class="review-author">Hingham Customer</div>
+        <div class="review-source">Yelp · Hingham</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I love Joanna's, especially during COVID — they totally adhered to all the safety recommendations. I've been going there for years. The stylists are wonderful people I genuinely enjoy spending time with while getting my hair colored and cut."</p>
+      <div>
+        <div class="review-author">Long-time Regular</div>
+        <div class="review-source">Yelp · Hingham</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"A true Hingham gem. Family-owned, warm, and welcoming. They've been in business for over 50 years and it shows — the level of care and experience you get here is unmatched. I wouldn't go anywhere else."</p>
+      <div>
+        <div class="review-author">South Shore Local</div>
+        <div class="review-source">Facebook · Hingham</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I have fine, thinning hair and was nervous about finding the right stylist. The team here is so knowledgeable and kind. My hair has never looked this full and healthy. I finally stopped hiding it in a ponytail every day."</p>
+      <div>
+        <div class="review-author">Regular Customer</div>
+        <div class="review-source">Yelp · Hingham</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The whole family goes here — me, my husband, and both kids. Everyone gets exactly what they want, every single time. It's rare to find a salon that does it all this well. Truly a neighborhood treasure on Main Street."</p>
+      <div>
+        <div class="review-author">Hingham Family</div>
+        <div class="review-source">Google · Hingham</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best foiling I've ever had. The color came out beautifully — natural-looking highlights with so much dimension. They take their time and really listen to what you want. So glad I found this place."</p>
+      <div>
+        <div class="review-author">New Customer</div>
+        <div class="review-source">Facebook · Hingham</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section id="location">
+  <div class="location-header">
+    <p class="section-eyebrow">Find Us</p>
+    <h2 class="section-title">We're on <em>Main Street</em></h2>
+  </div>
+  <div class="location-inner">
+    <iframe
+      class="location-map"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.5!2d-70.8910!3d42.2383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e49eab34b97c75%3A0x0!2s286+Main+St%2C+Hingham%2C+MA+02043!5e0!3m2!1sen!2sus!4v1"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Joanna's House of Beauty map">
+    </iframe>
+    <div class="location-details">
+      <div class="location-info">
+        <h3>Joanna's House of Beauty</h3>
+        <address>286 Main St, Hingham, MA 02043</address>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday</td><td>10:00 am – 6:00 pm</td></tr>
+          <tr><td>Wednesday</td><td>10:00 am – 7:00 pm</td></tr>
+          <tr><td>Thursday</td><td>10:00 am – 7:00 pm</td></tr>
+          <tr><td>Friday</td><td>9:00 am – 5:00 pm</td></tr>
+          <tr><td>Saturday</td><td>8:00 am – 4:00 pm</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+          <span class="location-badge">📞 (781) 749-0424</span>
+          <span class="location-badge">🚗 Street Parking</span>
+          <span class="location-badge">🚲 Bike Parking</span>
+          <span class="location-badge">💳 All Major Cards</span>
+        </div>
+        <div class="location-btns">
+          <a class="btn-sm btn-sm-primary" href="https://maps.google.com/?q=286+Main+St+Hingham+MA" target="_blank">Get Directions</a>
+          <a class="btn-sm btn-sm-outline" href="tel:7817490424">Call Now</a>
+          <a class="btn-sm btn-sm-outline" href="https://www.yelp.com/biz/joannas-house-of-beauty-hingham" target="_blank">Yelp</a>
+          <a class="btn-sm btn-sm-outline" href="https://www.facebook.com/p/Joannas-House-of-Beauty-100054370398220/" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Joanna's House of Beauty</div>
+      <p class="footer-brand-desc">A family-owned hair salon on Main Street in Hingham, Massachusetts. Cuts, color, perms, and more — for the whole family, for over 50 years.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="tel:7817490424">(781) 749-0424</a></li>
+        <li><a href="https://www.instagram.com/joannashouseofbeauty/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/Joannas-House-of-Beauty-100054370398220/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.yelp.com/biz/joannas-house-of-beauty-hingham" target="_blank">Yelp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Joanna's House of Beauty — Hingham, MA</span>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/joannashouseofbeauty/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/p/Joannas-House-of-Beauty-100054370398220/" target="_blank">Facebook</a>
+      <a href="https://www.yelp.com/biz/joannas-house-of-beauty-hingham" target="_blank">Yelp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
